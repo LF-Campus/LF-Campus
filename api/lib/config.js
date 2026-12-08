@@ -14,13 +14,20 @@ const schema = z.object({
   S3_SECRET_ACCESS_KEY: z.string().min(1),
   S3_FORCE_PATH_STYLE: z.enum(['true', 'false']).default('true'),
   S3_CREATE_BUCKET: z.enum(['true', 'false']).default('true'),
-  FRONTEND_ORIGIN: z.string().url().default('http://127.0.0.1:3000')
+  FRONTEND_ORIGIN: z.string().url().optional()
 });
 
 const parsed = schema.safeParse(process.env);
 if (!parsed.success) {
   const issues = parsed.error.issues.map(issue => `${issue.path.join('.')}: ${issue.message}`);
   throw new Error(`Configuration backend invalide:\n${issues.join('\n')}`);
+}
+
+const frontendOrigin = parsed.data.FRONTEND_ORIGIN ||
+  process.env.RENDER_EXTERNAL_URL ||
+  (parsed.data.NODE_ENV === 'development' ? 'http://127.0.0.1:3000' : null);
+if (!frontendOrigin) {
+  throw new Error('Définissez FRONTEND_ORIGIN ou utilisez un hébergeur qui fournit RENDER_EXTERNAL_URL.');
 }
 
 export const config = {
@@ -38,6 +45,6 @@ export const config = {
     forcePathStyle: parsed.data.S3_FORCE_PATH_STYLE === 'true',
     createBucket: parsed.data.S3_CREATE_BUCKET === 'true'
   },
-  frontendOrigin: new URL(parsed.data.FRONTEND_ORIGIN).origin,
+  frontendOrigin: new URL(frontendOrigin).origin,
   secureCookies: parsed.data.NODE_ENV === 'production'
 };

@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Élève Campus",
+  "short_name": "Campus",
+  "description": "Retrouvez vos ressources universitaires et consultez-les en ligne ou hors connexion.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f5fa",
+  "theme_color": "#14224f",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

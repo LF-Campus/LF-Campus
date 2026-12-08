@@ -33,11 +33,11 @@ const taille = k => k >= 1024 ? (k / 1024).toFixed(1).replace('.', ',') + ' Mo' 
 const meta = e => `${taille(e.taille || 0)} • PDF`;
 const pdf = (c = '') => `<span class="pdf ${c}">${icon('file')}<b>PDF</b></span>`;
 
-function toast(m) {
+function toast(m, duration = 2200) {
   let t = $('#toast');
   if (!t) { document.body.insertAdjacentHTML('beforeend', '<div id="toast" role="status"></div>'); t = $('#toast'); }
   t.textContent = m; t.classList.add('on');
-  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200);
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), duration);
 }
 
 function hero(titre, extra = '') {
@@ -177,8 +177,10 @@ const Shell = { // menu latéral + barre du bas (le bouton central "+" n'existe 
       L('telechargements', 'Mes documents hors ligne', 'download', page), L('profil', 'Mon profil', 'user', page), adm ? L('admin', 'Administration', 'plus', page) : ''].join('');
 
     document.body.insertAdjacentHTML('afterbegin', `<div class="scrim" aria-hidden="true"></div><aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu principal"><div class="d-top"><span class="marque sm">Élève <b>Campus</b></span><button class="ib" data-close aria-label="Fermer le menu">${icon('x')}</button></div><div class="d-user"><span class="avatar">${esc(initiales(u.nom))}</span><div><strong>${esc(u.nom)}</strong><small>${esc(pseudo(u))}</small></div></div><nav>${menu}</nav><button class="btn alt full" id="theme-drawer" type="button">${icon('moon')} Mode sombre</button>
+<button class="btn alt full" data-install-app type="button" hidden>Installer Élève Campus</button>
 <button class="btn full" id="logout">${icon('logout')} Se déconnecter</button></aside>`);
     document.body.insertAdjacentHTML('beforeend', `<nav class="tabs" aria-label="Navigation principale">${tabs}</nav>`);
+    InstallApp.refresh();
 
     const dr = $('#drawer'), sc = $('.scrim');
     const focusables = () => $$('#drawer a[href], #drawer button:not([disabled])');
@@ -259,10 +261,55 @@ const Theme = {
   }
 };
 
+let deferredInstallPrompt = null;
+const isAppleMobile = () =>
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isMobileDevice = () => isAppleMobile() || /Android|Mobile/i.test(navigator.userAgent);
+const isAppInstalled = () =>
+  window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const InstallApp = {
+  refresh() {
+    const show = !isAppInstalled() && (Boolean(deferredInstallPrompt) || isMobileDevice());
+    $$('[data-install-app]').forEach(button => { button.hidden = !show; });
+  }
+};
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  InstallApp.refresh();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  InstallApp.refresh();
+  toast('Élève Campus est installé sur cet appareil.');
+});
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('[data-install-app]');
+  if (!button) return;
+  if (deferredInstallPrompt) {
+    const prompt = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    await prompt.prompt();
+    const { outcome } = await prompt.userChoice;
+    if (outcome === 'accepted') toast('Installation lancée.');
+    InstallApp.refresh();
+  } else if (isMobileDevice() && !isAppInstalled()) {
+    const instructions = isAppleMobile()
+      ? 'Sur iPhone/iPad, ouvrez le site dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».'
+      : 'Dans le menu ⋮ du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».';
+    toast(instructions, 6000);
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   if (!document.querySelector('#theme-fab')) {
     document.body.insertAdjacentHTML('beforeend', `<button id="theme-fab" class="theme-fab" type="button" aria-label="Changer de thème" aria-pressed="false">${icon('moon')}</button>`);
     $('#theme-fab').addEventListener('click', () => Theme.toggle());
   }
   Theme.updateButton();
+  InstallApp.refresh();
 });

@@ -1,6 +1,7 @@
-const SHELL_CACHE = 'ec-app-shell-v1';
+const SHELL_CACHE = 'ec-app-shell-v4';
 const SHELL_FILES = [
   './index.html',
+  './manifest.webmanifest',
   './connexion.html',
   './inscription.html',
   './accueil.html',
@@ -14,9 +15,14 @@ const SHELL_FILES = [
   './css/style.css?v=12',
   './js/config.js?v=1',
   './js/data.js?v=6',
-  './js/ui.js?v=9',
-  './js/pages.js?v=8',
-  './assets/img/logo.svg'
+  './js/ui.js?v=11',
+  './js/pages.js?v=9',
+  './js/theme-init.js',
+  './js/landing-loader.js',
+  './assets/img/logo.svg',
+  './assets/img/icon-192.png',
+  './assets/img/icon-512.png',
+  './assets/img/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
@@ -56,7 +62,7 @@ self.addEventListener('fetch', event => {
         return await cache.match(request) || await cache.match('./telechargements.html');
       }
     })());
-  } else if (['script', 'style', 'image'].includes(request.destination)) {
+  } else if (['script', 'style', 'image', 'manifest'].includes(request.destination)) {
     event.respondWith((async () => {
       const cache = await caches.open(SHELL_CACHE);
       return await cache.match(request) || fetch(request);

@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { dirname, resolve } from 'node:path';
 import { pipeline } from 'node:stream/promises';
+import { fileURLToPath } from 'node:url';
 import argon2 from 'argon2';
 import cookieParser from 'cookie-parser';
 import express from 'express';
@@ -19,7 +21,8 @@ import {
 import { ensureBucket, getPdfObject, putPdf, removeObject } from './lib/storage.js';
 
 const app = express();
-app.set('trust proxy', 'loopback');
+const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+app.set('trust proxy', config.environment === 'production' ? 1 : 'loopback');
 const cookieName = 'ec_session';
 const sessionMilliseconds = config.sessionTtlDays * 24 * 60 * 60 * 1000;
 const levels = ['L1', 'L2', 'L3', 'M1', 'M2'];
@@ -123,7 +126,25 @@ function mapResource(row) {
 }
 
 app.disable('x-powered-by');
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      baseUri: ["'self'"],
+      connectSrc: ["'self'"],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+      formAction: ["'self'"],
+      frameAncestors: ["'self'"],
+      frameSrc: ["'self'", 'blob:'],
+      imgSrc: ["'self'", 'data:'],
+      objectSrc: ["'none'"],
+      scriptSrc: ["'self'"],
+      scriptSrcAttr: ["'none'"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com']
+    }
+  }
+}));
 app.use((request, response, next) => {
   const origin = request.get('origin');
   if (origin) {
@@ -382,6 +403,23 @@ app.post('/api/admin/resources/:id/restore', requireAuth, requireAdmin, async (r
   if (!result.rowCount) throw new HttpError(404, 'Ressource supprimée introuvable.');
   response.status(204).end();
 });
+
+const frontendPages = new Set([
+  'accueil.html', 'admin.html', 'connexion.html', 'epreuve.html', 'favoris.html',
+  'index.html', 'inscription.html', 'profil.html', 'ressources.html', 'telechargements.html'
+]);
+
+app.get('/', (request, response) => response.sendFile(resolve(projectRoot, 'index.html')));
+app.get('/manifest.webmanifest', (request, response) => response.sendFile(resolve(projectRoot, 'manifest.webmanifest')));
+app.get('/:page.html', (request, response, next) => {
+  const filename = `${request.params.page}.html`;
+  if (!frontendPages.has(filename)) return next();
+  response.sendFile(resolve(projectRoot, filename));
+});
+app.get('/sw.js', (request, response) => response.sendFile(resolve(projectRoot, 'sw.js')));
+app.use('/assets/img', express.static(resolve(projectRoot, 'assets', 'img'), { dotfiles: 'deny' }));
+app.use('/css', express.static(resolve(projectRoot, 'css'), { dotfiles: 'deny' }));
+app.use('/js', express.static(resolve(projectRoot, 'js'), { dotfiles: 'deny' }));
 
 app.use((request, response) => response.status(404).json({ error: 'Route introuvable.' }));
 

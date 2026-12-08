@@ -415,7 +415,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const main = $('#main');
       if (main) {
-        main.innerHTML = `<section class="sec"><div class="vide"><p role="alert">${esc(error.message || 'Une erreur est survenue.')}</p><button class="btn" type="button" onclick="location.reload()">Réessayer</button></div></section>`;
+        main.innerHTML = `<section class="sec"><div class="vide"><p role="alert">${esc(error.message || 'Une erreur est survenue.')}</p><button class="btn" type="button" data-retry>Réessayer</button></div></section>`;
+        main.querySelector('[data-retry]').addEventListener('click', () => location.reload());
       } else {
         const err = $('#err');
         if (err) err.textContent = error.message;

@@ -6,6 +6,14 @@ Servir le dossier avec VS Code Live Server, idéalement à `http://127.0.0.1:876
 
 Les PDF sont consultés dans le lecteur de l'application. Le bouton d'enregistrement conserve une copie dans le stockage du navigateur pour la lecture hors ligne ; cette copie n'est pas ajoutée au dossier « Téléchargements » du système et reste sur cet appareil et dans ce navigateur. La page « Mes documents hors ligne » reste accessible si l'API ou Internet ne répond pas, à condition que l'application ait déjà été ouverte en ligne et que les documents aient été enregistrés. Le navigateur peut supprimer ces données, par exemple si l'utilisateur efface les données du site ou manque d'espace. Une fois le PDF transmis à un appareil pour sa consultation, le site ne peut pas empêcher techniquement sa copie par des outils du navigateur ou du système.
 
+### Installer sur un téléphone
+
+L'application est configurée comme une PWA avec son manifeste, ses icônes et son service worker. Elle doit être publiée en HTTPS pour être installable depuis un téléphone ; l'URL Render est servie en HTTPS.
+
+- **Android** : ouvre le site dans Chrome ou un navigateur compatible, puis touche **Installer Élève Campus** lorsqu'il apparaît (ou choisis **Installer l'application** dans le menu du navigateur).
+- **iPhone/iPad** : ouvre le site dans Safari, touche **Partager**, puis **Sur l’écran d’accueil**. Le bouton d'installation de la page affiche aussi cette instruction.
+- Les ressources enregistrées hors ligne restent propres au navigateur et à l'appareil utilisés ; elles ne sont pas synchronisées entre appareils.
+
 En local, le frontend appelle `http://127.0.0.1:3000/api`. Si l'API est déployée sur une autre adresse, définir `window.EC_API_URL` avant le script `js/data.js` dans les pages HTML. Pour les cookies de session, préfère une API et un site servis sous le même domaine de base, en HTTPS, et configure `FRONTEND_ORIGIN` avec l'origine exacte du site.
 
 Les anciennes données V1 de `localStorage` ne sont pas importées. Elles ne servent plus à authentifier l'utilisateur ; ne réutilise pas les mots de passe stockés par l'ancienne démo.
@@ -57,6 +65,20 @@ Cette option évite Docker pour PostgreSQL et les fichiers. L'interface locale p
    - Pour les cookies de session, prévois que le site et l'API soient sous le même domaine de base (par exemple `app.exemple.com` et `api.exemple.com`) et configure `FRONTEND_ORIGIN` avec l'origine exacte du site.
 
 Les services hébergés peuvent appliquer des quotas, restrictions réseau ou frais selon le fournisseur et le forfait. Vérifie leurs conditions et paramètres de sécurité avant d'y enregistrer des données réelles. Ne m'envoie ni URL de connexion complète, ni mot de passe, ni clé R2.
+
+### Préparer le déploiement sur Render
+
+Le dépôt contient un Blueprint Render dans `render.yaml`. Le serveur Express sert les pages, les scripts et les styles depuis la même origine que `/api`, afin que les cookies de session et le lecteur hors ligne fonctionnent sans configuration CORS entre deux domaines. Seuls les fichiers de `assets/img` sont exposés comme fichiers statiques ; les PDF restent dans le bucket privé.
+
+1. Dans Render, crée un **Blueprint** à partir du dépôt GitHub `LF-Campus/LF-Campus`, branche `main`, puis vérifie les paramètres du service avant de le créer.
+2. À la demande du Blueprint, renseigne `DATABASE_URL` (URI PostgreSQL Supabase Session pooler), `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID` et `S3_SECRET_ACCESS_KEY` dans les paramètres Render. Ne mets pas ces valeurs dans Git ou dans le chat. Garde `S3_CREATE_BUCKET=false` : le bucket R2 doit déjà exister.
+3. Dans les paramètres du service Render, ajoute le certificat CA Supabase comme **Secret File** nommé `supabase-ca.crt`. Le Blueprint pointe `DATABASE_CA_CERT_PATH` vers `/etc/secrets/supabase-ca.crt`. Ne pousse pas le certificat dans le dépôt.
+4. Depuis un environnement sécurisé configuré pour la base de production, vérifie que `DATABASE_URL` pointe vers le bon projet, exécute `npm run db:migrate`, puis crée le compte admin avec `npm run admin:create -- admin@exemple.bj`. Ces commandes doivent utiliser aussi le certificat CA Supabase local ; ne les lance pas avant d’avoir confirmé la base cible.
+5. Une fois le service démarré, vérifie `https://<nom-du-service>.onrender.com/api/health`, puis teste inscription, connexion, lecture d’un PDF et ajout d’un document hors ligne. Render fournit `RENDER_EXTERNAL_URL`, utilisé comme origine frontend par défaut ; aucune URL d’origine à copier dans le dépôt n’est nécessaire.
+
+Si tu ajoutes ensuite un domaine personnalisé, renseigne `FRONTEND_ORIGIN` dans Render avec l’origine HTTPS exacte de ce domaine.
+
+Le Blueprint sélectionne le plan **Free** afin d’éviter de déclencher des frais par défaut. Selon la documentation Render, un service Free s’endort après 15 minutes sans trafic et son redémarrage peut prendre environ une minute. Ce plan convient à une démonstration ponctuelle, pas à une plateforme de production toujours disponible ; choisis un plan payant dans le tableau de bord si la disponibilité est nécessaire. Consulte les limites et tarifs Render avant de valider la création.
 
 ### Endpoints
 
