@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ec_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Connexion — Élève Campus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14224f">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Connectez-vous à Élève Campus pour retrouver vos épreuves favorites et votre historique de téléchargement.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Élève Campus">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Connexion — Élève Campus">
+<meta property="og:description" content="Connectez-vous à Élève Campus pour retrouver vos épreuves favorites et votre historique de téléchargement.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="connexion"><noscript><p class="noscript">Élève Campus a besoin de JavaScript pour afficher vos ressources. Activez JavaScript puis rechargez la page.</p></noscript>
+<main class="auth auth-page">
+  <aside class="auth-visual" aria-label="Élève Campus">
+    <a class="welcome-brand auth-brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="54" height="41"><span>Élève <b>Campus</b></span></a>
+    <div class="auth-visual-copy">
+      <p class="welcome-eyebrow"><span></span> Votre espace étudiant</p>
+      <h2>Retrouvez tout ce qu’il faut pour réussir.</h2>
+      <p>Accédez à vos ressources, favoris et téléchargements depuis un espace conçu pour vos études.</p>
+    </div>
+    <div class="auth-preview" aria-hidden="true">
+      <div class="auth-preview-head"><span>Votre bibliothèque</span><i>PDF</i></div>
+      <div class="auth-preview-row"><b>PDF</b><span><strong>Sujets et corrigés</strong><small>Les ressources de votre filière</small></span></div>
+      <div class="auth-preview-row"><b>★</b><span><strong>Mes favoris</strong><small>Vos documents utiles</small></span></div>
+    </div>
+  </aside>
+  <section class="auth-panel">
+    <a class="auth-back" href="index.html" aria-label="Retour à l’accueil">← <span>Accueil</span></a>
+    <div class="auth-heading"><p class="auth-kicker">Heureux de vous revoir</p><h1>Connexion</h1><p>Accédez à votre espace Élève Campus.</p></div>
+    <form id="f" class="form auth-form">
+      <label>E-mail<input class="field" name="email" type="email" autocomplete="username" maxlength="120" placeholder="nom@exemple.com" required></label>
+      <div class="fgroup"><label for="mdp">Mot de passe</label><span class="pwd"><input class="field" id="mdp" name="mdp" type="password" autocomplete="current-password" maxlength="64" placeholder="Votre mot de passe" required><button type="button" class="pwd-t" data-pwd aria-pressed="false">Afficher</button></span></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn full auth-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-alternate">Pas encore de compte ? <a id="lien-inscription" href="inscription.html">Créer un compte</a></p>
+    <p class="auth-help">Mot de passe oublié ? <a href="mailto:?subject=Réinitialisation%20du%20mot%20de%20passe">Contactez l'administration</a></p>
+  </section>
+</main>
+<script src="js/config.js?v=1"></script><script src="js/data.js?v=6"></script><script src="js/ui.js?v=9"></script><script src="js/pages.js?v=8"></script></body></html>

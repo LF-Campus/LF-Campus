@@ -1,0 +1,30 @@
+{
+  "name": "eleve-campus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "node --watch api/server.js",
+    "db:migrate": "node api/scripts/migrate.js",
+    "db:configure:supabase": "node api/scripts/configure-supabase.js",
+    "db:seed": "node api/scripts/seed-resources.js",
+    "admin:create": "node api/scripts/create-admin.js",
+    "test": "node --test api/test/*.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.850.0",
+    "argon2": "^0.44.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3",
+    "zod": "^4.0.17"
+  },
+  "allowScripts": {
+    "argon2@0.44.0": true
+  }
+}

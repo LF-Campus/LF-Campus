@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('ec_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<title>Inscription — Élève Campus</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14224f">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Créez votre compte Élève Campus et accédez aux épreuves et ressources de votre filière.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Élève Campus">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Inscription — Élève Campus">
+<meta property="og:description" content="Créez votre compte Élève Campus et accédez aux épreuves et ressources de votre filière.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body data-page="inscription"><noscript><p class="noscript">Élève Campus a besoin de JavaScript pour afficher vos ressources. Activez JavaScript puis rechargez la page.</p></noscript>
+<main class="auth auth-page auth-register">
+  <aside class="auth-visual" aria-label="Élève Campus">
+    <a class="welcome-brand auth-brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="54" height="41"><span>Élève <b>Campus</b></span></a>
+    <div class="auth-visual-copy">
+      <p class="welcome-eyebrow"><span></span> Votre réussite commence ici</p>
+      <h2>Un seul espace pour toutes vos ressources.</h2>
+      <p>Créez votre profil étudiant et retrouvez rapidement les contenus adaptés à votre filière.</p>
+    </div>
+    <div class="auth-preview auth-preview-register" aria-hidden="true">
+      <div class="auth-preview-head"><span>Votre filière</span><i>✓</i></div>
+      <div class="auth-preview-row"><b>12</b><span><strong>Documents disponibles</strong><small>Mises à jour régulièrement</small></span></div>
+      <div class="auth-preview-row"><b>★</b><span><strong>Liste personnelle</strong><small>Gardez vos favoris à portée</small></span></div>
+    </div>
+  </aside>
+  <section class="auth-panel">
+    <a class="auth-back" href="index.html" aria-label="Retour à l’accueil">← <span>Accueil</span></a>
+    <div class="auth-heading"><p class="auth-kicker">Rejoignez Élève Campus</p><h1>Créer un compte</h1><p>Quelques informations suffisent pour commencer.</p></div>
+    <form id="f" class="form auth-form">
+      <div class="auth-fields">
+        <label>Nom complet<input class="field" name="nom" autocomplete="name" maxlength="60" placeholder="Votre nom" required></label>
+        <label>E-mail<input class="field" name="email" type="email" autocomplete="username" maxlength="120" placeholder="nom@exemple.com" required></label>
+        <label>Filière<input class="field" name="filiere" placeholder="Ex. GEI-IIM" maxlength="60" required></label>
+        <label>Niveau<select class="field" name="niveau"><option>L1</option><option>L2</option><option>L3</option><option>M1</option><option>M2</option></select></label>
+      </div>
+      <div class="auth-passwords">
+        <div class="fgroup"><label for="mdp">Mot de passe</label><span class="pwd"><input class="field" id="mdp" name="mdp" type="password" autocomplete="new-password" minlength="8" maxlength="64" placeholder="8 caractères minimum" required><button type="button" class="pwd-t" data-pwd aria-pressed="false">Afficher</button></span><small class="sous">8 caractères minimum.</small></div>
+        <div class="fgroup"><label for="mdp2">Confirmer le mot de passe</label><span class="pwd"><input class="field" id="mdp2" name="mdp2" type="password" autocomplete="new-password" minlength="8" maxlength="64" placeholder="Répétez le mot de passe" required><button type="button" class="pwd-t" data-pwd aria-pressed="false">Afficher</button></span></div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn full auth-submit" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-alternate">Déjà inscrit ? <a id="lien-connexion" href="connexion.html">Se connecter</a></p>
+  </section>
+</main>
+<script src="js/config.js?v=1"></script><script src="js/data.js?v=6"></script><script src="js/ui.js?v=9"></script><script src="js/pages.js?v=8"></script></body></html>
