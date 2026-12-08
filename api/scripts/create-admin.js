@@ -15,7 +15,7 @@ try {
   try {
     await pool.query(
       `INSERT INTO users (id, name, email, password_hash, faculty, level, role)
-       VALUES ($1, 'Administrateur', $2, $3, '-', 'L1', 'admin')`,
+       VALUES ($1, 'Administrateur', $2, $3, '-', NULL, 'admin')`,
       [randomUUID(), email, passwordHash]
     );
   } catch (error) {

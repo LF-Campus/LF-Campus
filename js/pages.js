@@ -290,7 +290,7 @@ const Pages = {
     const row = (l, v) => `<div class="info"><span>${l}</span><strong>${esc(v)}</strong></div>`;
     $('#main').innerHTML = `<header class="hero slim center"><div class="bar"><button class="ib" data-menu aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false">${icon('menu')}</button><h1>Mon profil</h1><span class="ib" style="background:none"></span></div>
       <span class="avatar xl">${esc(initiales(u.nom))}</span><h2 class="nom">${esc(u.nom)}</h2><p>${esc(pseudo(u))}</p>
-      <div class="pstats"><div><b>${favorites.length}</b><span>Favoris</span></div><div><b>${offlineCount}</b><span>Hors ligne</span></div><div><b>${esc(u.niveau)}</b><span>Niveau</span></div></div></header>
+      <div class="pstats"><div><b>${favorites.length}</b><span>Favoris</span></div><div><b>${offlineCount}</b><span>Hors ligne</span></div><div><b>${esc(u.niveau || '—')}</b><span>Niveau</span></div></div></header>
       <section class="sec"><a class="mrow" href="favoris.html">${icon('star')}<span>Mes favoris</span>${icon('chev')}</a>
         <a class="mrow" href="telechargements.html">${icon('download')}<span>Mes documents hors ligne</span>${icon('chev')}</a>
         ${u.role === 'admin' ? `<a class="mrow" href="admin.html">${icon('plus')}<span>Administration</span>${icon('chev')}</a>` : ''}

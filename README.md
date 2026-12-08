@@ -37,7 +37,7 @@ Prérequis : Node.js 20+, npm et Docker Desktop (pour PostgreSQL et MinIO locaux
 3. Démarrer les services : `docker compose up -d`.
 4. Créer les tables : `npm run db:migrate`.
 5. Importer les 12 PDF d'exemple dans le stockage objet : `npm run db:seed`. Les compteurs fictifs de l'ancienne base ne sont pas importés.
-6. Créer le premier administrateur : `npm run admin:create -- admin@exemple.bj`, puis saisir un mot de passe de 12 caractères minimum dans le terminal. Cette commande crée un nouveau compte admin et refuse de promouvoir un compte existant ; aucune inscription publique ne peut obtenir le rôle admin.
+6. Créer le premier administrateur : `npm run admin:create -- admin@exemple.bj`, puis saisir un mot de passe de 12 caractères minimum dans le terminal. Le niveau académique d'un administrateur est `NULL` (non applicable). Cette commande crée un nouveau compte admin et refuse de promouvoir un compte existant ; aucune inscription publique ne peut obtenir le rôle admin.
 7. Régler `FRONTEND_ORIGIN` dans `.env` à l'origine exacte de Live Server (le navigateur fourni utilise `http://127.0.0.1:8765`), puis lancer l'API : `npm run dev`. Contrôler `GET http://127.0.0.1:3000/api/health`.
 8. Ouvrir le site via l'URL Live Server avec l'hôte `127.0.0.1` (éviter de mélanger `localhost` et `127.0.0.1`) pour que le cookie de session fonctionne comme prévu.
 
@@ -75,7 +75,7 @@ Le dépôt contient un Blueprint Render dans `render.yaml`. Le serveur Express s
 1. Dans Render, crée un **Blueprint** à partir du dépôt GitHub `LF-Campus/LF-Campus`, branche `main`, puis vérifie les paramètres du service avant de le créer.
 2. À la demande du Blueprint, renseigne `DATABASE_URL` (URI PostgreSQL Supabase Session pooler), `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID` et `S3_SECRET_ACCESS_KEY` dans les paramètres Render. Ne mets pas ces valeurs dans Git ou dans le chat. Garde `S3_CREATE_BUCKET=false` : le bucket R2 doit déjà exister.
 3. Dans les paramètres du service Render, ajoute le certificat CA Supabase comme **Secret File** nommé `supabase-ca.crt`. Le Blueprint pointe `DATABASE_CA_CERT_PATH` vers `/etc/secrets/supabase-ca.crt`. Ne pousse pas le certificat dans le dépôt.
-4. Depuis un environnement sécurisé configuré pour la base de production, vérifie que `DATABASE_URL` pointe vers le bon projet, exécute `npm run db:migrate`, puis crée le compte admin avec `npm run admin:create -- admin@exemple.bj`. Ces commandes doivent utiliser aussi le certificat CA Supabase local ; ne les lance pas avant d’avoir confirmé la base cible.
+4. Depuis un environnement sécurisé configuré pour la base de production, vérifie que `DATABASE_URL` pointe vers le bon projet, exécute `npm run db:migrate`, puis crée le compte admin avec `npm run admin:create -- admin@exemple.bj`. La migration met aussi à `NULL` le niveau des administrateurs existants. Ces commandes doivent utiliser le certificat CA Supabase local ; ne les lance pas avant d’avoir confirmé la base cible.
 5. Une fois le service démarré, vérifie `https://<nom-du-service>.onrender.com/api/health`, puis teste inscription, connexion, lecture d’un PDF et ajout d’un document hors ligne. Render fournit `RENDER_EXTERNAL_URL`, utilisé comme origine frontend par défaut ; aucune URL d’origine à copier dans le dépôt n’est nécessaire.
 
 Si tu ajoutes ensuite un domaine personnalisé, renseigne `FRONTEND_ORIGIN` dans Render avec l’origine HTTPS exacte de ce domaine.
