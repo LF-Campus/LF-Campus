@@ -6,6 +6,8 @@ Servir le dossier avec VS Code Live Server, idéalement à `http://127.0.0.1:876
 
 Les PDF sont consultés dans le lecteur de l'application. Le bouton d'enregistrement conserve une copie dans le stockage du navigateur pour la lecture hors ligne ; cette copie n'est pas ajoutée au dossier « Téléchargements » du système et reste sur cet appareil et dans ce navigateur. La page « Mes documents hors ligne » reste accessible si l'API ou Internet ne répond pas, à condition que l'application ait déjà été ouverte en ligne et que les documents aient été enregistrés. Le navigateur peut supprimer ces données, par exemple si l'utilisateur efface les données du site ou manque d'espace. Une fois le PDF transmis à un appareil pour sa consultation, le site ne peut pas empêcher techniquement sa copie par des outils du navigateur ou du système.
 
+Lors de la publication d'une épreuve, « Tronc commun » est proposé comme filière et apparaît aussi dans le filtre des ressources.
+
 ### Installer sur un téléphone
 
 L'application est configurée comme une PWA avec son manifeste, ses icônes et son service worker. Elle doit être publiée en HTTPS pour être installable depuis un téléphone ; l'URL Render est servie en HTTPS.

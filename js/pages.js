@@ -144,7 +144,7 @@ const Pages = {
 
     $('#main').innerHTML = hero('Ressources', `<div class="chips">${niveaux.map(n => { const v = n === 'Tous' ? '' : n; return `<button class="chip" data-niv="${v}" aria-pressed="${v === niv}">${n}</button>`; }).join('')}</div>
       <label class="search">${icon('search')}<input id="q" type="search" placeholder="Rechercher un document..." aria-label="Rechercher un document" maxlength="120" value="${esc(params.get('q') || '')}"></label>`) +
-      `<section class="sec"><h2 class="sr-only">Résultats de la recherche</h2><div class="sels">${champs.map(([k, l]) => `<select id="s-${k}" class="field" aria-label="${l}"><option value="">${l}</option>${[...new Set(all.map(e => e[k]).filter(v => v !== undefined && v !== null && v !== ''))].sort().map(v => `<option value="${esc(v)}"${params.get(k) === String(v) ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`).join('')}</div>
+      `<section class="sec"><h2 class="sr-only">Résultats de la recherche</h2><div class="sels">${champs.map(([k, l]) => `<select id="s-${k}" class="field" aria-label="${l}"><option value="">${l}</option>${[...new Set([...all.map(e => e[k]).filter(v => v !== undefined && v !== null && v !== ''), ...(k === 'filiere' ? ['Tronc commun'] : [])])].sort().map(v => `<option value="${esc(v)}"${params.get(k) === String(v) ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`).join('')}</div>
       <div class="filters-head"><p id="nb" class="sous" aria-live="polite"></p><button class="voir" id="reset" type="button" hidden>Réinitialiser</button></div><div id="liste" class="doc-grid"></div></section>`;
 
     const syncUrl = () => {
@@ -314,7 +314,7 @@ const Pages = {
         <label>Titre<input class="field" name="titre" maxlength="120" required></label>
         <label>Matière<input class="field" name="matiere" maxlength="60" required></label>
         <label>Filière<input class="field" name="filiere" list="filieres" maxlength="60" required></label>
-        <datalist id="filieres">${[...new Set(resources.map(e => e.filiere))].map(v => `<option value="${esc(v)}">`).join('')}</datalist>
+        <datalist id="filieres">${[...new Set(['Tronc commun', ...resources.map(e => e.filiere)])].map(v => `<option value="${esc(v)}">`).join('')}</datalist>
         <label>Niveau<select class="field" name="niveau">${['L1', 'L2', 'L3', 'M1', 'M2'].map(n => `<option>${n}</option>`).join('')}</select></label>
         <label>Année<input class="field" name="annee" type="number" min="2000" max="2100" value="${new Date().getFullYear()}" required></label>
         <label>Type<select class="field" name="type">${['Examen', 'Devoir', 'TD', 'TP', 'Rattrapage', 'Corrigé'].map(n => `<option>${n}</option>`).join('')}</select></label>

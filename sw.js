@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'ec-app-shell-v4';
+const SHELL_CACHE = 'ec-app-shell-v5';
 const SHELL_FILES = [
   './index.html',
   './manifest.webmanifest',
@@ -16,7 +16,7 @@ const SHELL_FILES = [
   './js/config.js?v=1',
   './js/data.js?v=6',
   './js/ui.js?v=11',
-  './js/pages.js?v=9',
+  './js/pages.js?v=10',
   './js/theme-init.js',
   './js/landing-loader.js',
   './assets/img/logo.svg',
